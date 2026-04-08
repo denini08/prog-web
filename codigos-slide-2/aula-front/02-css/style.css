@@ -1,0 +1,54 @@
+/* ──────────────────────────────────────────────────────
+   style.css — Layout geral da Livraria Online
+   Demonstra o Box Model: content, padding, border, margin
+   ────────────────────────────────────────────────────── */
+
+/* Reset: remove margens e paddings padrão do navegador.
+   border-box faz width/height incluírem padding e border. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  padding: 20px;       /* almofada interna */
+}
+
+header {
+  background: #003366; /* cor de fundo */
+  color: white;
+  padding: 16px 24px;  /* cima/baixo e lados */
+  margin-bottom: 24px; /* espaço abaixo */
+}
+
+/* ── Itens da lista de livros ──────────────────────────── */
+
+/* Cada <li> dentro de #lista-livros */
+#lista-livros li {
+  background: white;
+  border: 1px solid #ddd;  /* moldura */
+  border-radius: 6px;
+  padding: 12px 16px;      /* almofada interna */
+  margin-bottom: 8px;      /* distância do próximo item */
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── Botão principal ──────────────────────────────────── */
+
+.btn-primary {
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* Pseudo-classe :hover — muda cor ao passar o mouse */
+.btn-primary:hover {
+  background: #0066cc;
+}

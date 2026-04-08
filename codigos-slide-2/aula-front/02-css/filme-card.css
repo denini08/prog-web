@@ -1,0 +1,26 @@
+/* ──────────────────────────────────────────────────────
+   filme-card.css — Exercício 2 (Solução)
+   Estiliza um card de filme usando o Box Model
+   ────────────────────────────────────────────────────── */
+
+/* Card principal */
+.filme-card {
+  background: white;
+  border: 1px solid #ccc;   /* moldura cinza */
+  border-radius: 8px;        /* cantos arredondados */
+  padding: 15px;             /* almofada interna */
+  margin-bottom: 10px;       /* espaço abaixo (vizinho) */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* sombra suave */
+}
+
+/* Título dentro do card */
+.filme-card h3 {
+  color: #003366;
+  margin-bottom: 8px;
+}
+
+/* Texto descritivo dentro do card */
+.filme-card p {
+  color: #666;
+  font-size: 14px;
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo Fetch API — GET e POST</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 24px; }
+
+    h1 { color: #003366; margin-bottom: 6px; }
+    .obs {
+      font-size: 13px; color: #555; margin-bottom: 24px;
+      background: #fff3cd; border: 1px solid #ffc107;
+      border-radius: 4px; padding: 8px 12px;
+    }
+
+    .secao {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .secao h2 {
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .codigo {
+      background: #f5f5f5;
+      border-left: 4px solid #0066cc;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #333;
+      white-space: pre;
+    }
+
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    button:hover { background: #0066cc; }
+    button:disabled { background: #999; cursor: default; }
+
+    input[type="text"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      width: 220px;
+      margin-right: 8px;
+    }
+
+    /* Status badge */
+    .status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .status.ok  { background: #d4edda; color: #155724; }
+    .status.err { background: #f8d7da; color: #721c24; }
+
+    /* Lista de livros */
+    #lista-livros {
+      list-style: none;
+      padding: 0;
+      margin-top: 14px;
+    }
+    #lista-livros li {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* Log de resposta */
+    .log {
+      margin-top: 12px;
+      background: #1e1e1e;
+      color: #a8ff78;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      min-height: 40px;
+    }
+
+    .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <h1>Demo Fetch API — GET e POST</h1>
+  <p class="obs">
+    ⚠ Esta demo usa <strong>jsonplaceholder.typicode.com</strong> — uma API pública e gratuita
+    para testes. Os dados retornados são fictícios, mas o comportamento HTTP é real
+    (status 200 no GET, 201 no POST).
+  </p>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 1 — GET: Buscar livros
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>1. GET — Buscar lista de livros</h2>
+    <div class="codigo">const resposta = await fetch(API);         // envia GET
+if (!resposta.ok) { /* trata erro */ }
+const livros = await resposta.json();      // converte JSON → objeto
+livros.forEach((livro) => {
+  // cria um &lt;li&gt; para cada item
+});</div>
+
+    <button id="btn-carregar">Carregar livros (GET)</button>
+    <span id="status-get"></span>
+
+    <ul id="lista-livros"></ul>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 2 — POST: Criar livro via formulário
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>2. POST — Criar novo livro (formulário)</h2>
+    <div class="codigo">const resposta = await fetch(API, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ titulo, autor })
+});
+if (resposta.status === 201) { /* sucesso */ }</div>
+
+    <form id="form-livro">
+      <div class="form-row">
+        <input id="campo-titulo" type="text" placeholder="Título do livro" required>
+        <input id="campo-autor"  type="text" placeholder="Autor"           required>
+        <button type="submit">Enviar (POST)</button>
+      </div>
+    </form>
+
+    <div class="log" id="log-post">Aguardando envio...</div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 3 — Simular erro (status 404)
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>3. Simular Erro — resposta.ok = false</h2>
+    <div class="codigo">if (!resposta.ok) {
+  lista.textContent = "Erro " + resposta.status; // ex.: "Erro 404"
+  return;
+}</div>
+
+    <button id="btn-erro">Fazer GET em rota inexistente</button>
+    <span id="status-err"></span>
+    <div class="log" id="log-erro">Aguardando...</div>
+  </div>
+
+
+  <script>
+    // ── API real de testes ─────────────────────────────────
+    // Os campos são "title" e "userId" (não "titulo"/"autor"),
+    // mas o padrão de fetch é idêntico ao do slide.
+    const API = "https://jsonplaceholder.typicode.com/posts";
+
+    // ── Seção 1: GET ──────────────────────────────────────
+    document.getElementById("btn-carregar")
+      .addEventListener("click", carregarLivros);
+
+    async function carregarLivros() {
+      const btn   = document.getElementById("btn-carregar");
+      const lista = document.getElementById("lista-livros");
+      const badge = document.getElementById("status-get");
+
+      btn.disabled = true;
+      btn.textContent = "Carregando...";
+      lista.innerHTML = "";
+      badge.innerHTML = "";
+
+      const resposta = await fetch(API);
+
+      // Mostra o status HTTP — conceito da Aula 1!
+      badge.innerHTML =
+        `<span class="status ${resposta.ok ? "ok" : "err"}">
+          ${resposta.status} ${resposta.statusText}
+        </span>`;
+
+      if (!resposta.ok) {
+        lista.textContent = "Erro " + resposta.status;
+        btn.disabled = false;
+        btn.textContent = "Carregar livros (GET)";
+        return;
+      }
+
+      const livros = await resposta.json();
+
+      // Mostra apenas os 5 primeiros para não poluir a tela
+      livros.slice(0, 5).forEach((livro) => {
+        const li = document.createElement("li");
+        // A API retorna "title" — no projeto real seria "titulo"
+        li.textContent = `#${livro.id} — ${livro.title}`;
+        lista.appendChild(li);
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Carregar livros (GET)";
+    }
+
+    // ── Seção 2: POST ─────────────────────────────────────
+    document.getElementById("form-livro")
+      .addEventListener("submit", async (e) => {
+
+        // Cancela o reload padrão do formulário
+        e.preventDefault();
+
+        const titulo = document.getElementById("campo-titulo").value;
+        const autor  = document.getElementById("campo-autor").value;
+        const log    = document.getElementById("log-post");
+
+        log.textContent = "Enviando POST...";
+
+        const resposta = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ titulo, autor })
+        });
+
+        const novoLivro = await resposta.json();
+
+        if (resposta.status === 201) {
+          log.innerHTML =
+            `✅ Status: <strong>${resposta.status} Created</strong>\n` +
+            `Resposta da API:\n${JSON.stringify(novoLivro, null, 2)}`;
+        } else {
+          log.textContent = `Erro: ${resposta.status}`;
+        }
+      });
+
+    // ── Seção 3: Simular erro 404 ─────────────────────────
+    document.getElementById("btn-erro")
+      .addEventListener("click", async () => {
+        const log   = document.getElementById("log-erro");
+        const badge = document.getElementById("status-err");
+
+        log.textContent = "Fazendo requisição...";
+        badge.innerHTML = "";
+
+        // Rota que não existe → retorna 404
+        const resposta = await fetch(
+          "https://jsonplaceholder.typicode.com/rota-inexistente"
+        );
+
+        badge.innerHTML =
+          `<span class="status ${resposta.ok ? "ok" : "err"}">
+            ${resposta.status} ${resposta.statusText || "Not Found"}
+          </span>`;
+
+        if (!resposta.ok) {
+          log.textContent =
+            `resposta.ok = false\n` +
+            `resposta.status = ${resposta.status}\n` +
+            `→ bloco de erro executado!`;
+        }
+      });
+  </script>
+
+</body>
+</html>

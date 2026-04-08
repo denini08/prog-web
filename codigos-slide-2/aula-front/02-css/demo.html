@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo CSS — Seletores e Box Model</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Estilos extras só para a demo */
+    .secao {
+      margin-bottom: 40px;
+    }
+    .secao h2 {
+      font-size: 18px;
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .codigo {
+      background: #f5f5f5;
+      border-left: 4px solid #0066cc;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #333;
+    }
+    .resultado {
+      border: 1px dashed #aaa;
+      padding: 12px;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Cabeçalho ── -->
+  <header>
+    <h1>Demo CSS — Seletores e Box Model</h1>
+    <nav>
+      <a href="#seletores">Seletores</a>
+      <a href="#boxmodel">Box Model</a>
+      <a href="#lista">Lista</a>
+      <a href="#botao">Botão</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 800px; margin: 0 auto;">
+
+    <!-- ════════════════════════════════════════════════
+         SEÇÃO 1 — Seletores
+    ════════════════════════════════════════════════ -->
+    <div class="secao" id="seletores">
+      <h2>1. Seletores CSS</h2>
+
+      <!-- Seletor por elemento -->
+      <div class="codigo">h1 { color: #003366; }</div>
+      <div class="resultado">
+        <p>O &lt;h1&gt; do cabeçalho acima ficou azul-escuro porque
+           o seletor <strong>elemento</strong> capturou todos os &lt;h1&gt;.</p>
+      </div>
+
+      <!-- Seletor por classe -->
+      <div class="codigo">.destaque { background: yellow; font-weight: bold; }</div>
+      <div class="resultado">
+        <p>Texto normal e
+           <span class="destaque">texto com class="destaque"</span>
+           lado a lado.</p>
+      </div>
+
+      <!-- Seletor por ID -->
+      <div class="codigo">#btn-enviar { background: #003366; color: white; border-radius: 4px; }</div>
+      <div class="resultado">
+        <button id="btn-enviar" style="padding: 8px 16px; border: none; cursor: pointer;">
+          Botão com id="btn-enviar"
+        </button>
+      </div>
+
+      <!-- Filho direto -->
+      <div class="codigo">nav a { color: white; } &nbsp;← aplicado no &lt;nav&gt; do cabeçalho</div>
+      <div class="resultado">
+        <p>Os links do &lt;nav&gt; no cabeçalho estão brancos porque o seletor
+           <strong>nav a</strong> captura &lt;a&gt; dentro de &lt;nav&gt;.</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         SEÇÃO 2 — Box Model
+    ════════════════════════════════════════════════ -->
+    <div class="secao" id="boxmodel">
+      <h2>2. Box Model — Content, Padding, Border, Margin</h2>
+
+      <div class="codigo">
+        background: white; &nbsp; border: 1px solid #ddd; &nbsp;
+        border-radius: 6px; &nbsp; padding: 12px 16px; &nbsp; margin-bottom: 8px;
+      </div>
+      <div class="resultado">
+        <p>Os itens abaixo usam exatamente essas propriedades
+           (veja em <strong>style.css → #lista-livros li</strong>):</p>
+      </div>
+
+      <ul id="lista-livros" style="list-style: none; padding: 0; margin-top: 12px;">
+        <li>Dom Casmurro — Machado de Assis</li>
+        <li>Grande Sertão: Veredas — Guimarães Rosa</li>
+        <li>O Cortiço — Aluísio Azevedo</li>
+      </ul>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         SEÇÃO 3 — Cards de Filme (filme-card.css)
+    ════════════════════════════════════════════════ -->
+    <div class="secao" id="lista">
+      <h2>3. Card de Filme — Exercício 2</h2>
+
+      <!-- filme-card.css é carregado inline aqui para isolar o exemplo -->
+      <style>
+        .filme-card {
+          background: white;
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          padding: 15px;
+          margin-bottom: 10px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .filme-card h3 { color: #003366; margin-bottom: 8px; }
+        .filme-card p  { color: #666; font-size: 14px; }
+      </style>
+
+      <div class="filme-card">
+        <h3>Inception</h3>
+        <p>Direção: Christopher Nolan &nbsp;|&nbsp; 2010</p>
+      </div>
+
+      <div class="filme-card">
+        <h3>Interstellar</h3>
+        <p>Direção: Christopher Nolan &nbsp;|&nbsp; 2014</p>
+      </div>
+
+      <div class="filme-card">
+        <h3>The Matrix</h3>
+        <p>Direção: Wachowski &nbsp;|&nbsp; 1999</p>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         SEÇÃO 4 — Botão com :hover
+    ════════════════════════════════════════════════ -->
+    <div class="secao" id="botao">
+      <h2>4. Botão com :hover</h2>
+      <div class="codigo">
+        .btn-primary { background: #003366; color: white; ... }
+        .btn-primary:hover { background: #0066cc; }
+      </div>
+      <div class="resultado">
+        <button class="btn-primary">
+          Passe o mouse aqui
+        </button>
+        <p style="margin-top: 8px; font-size: 13px; color: #666;">
+          A cor muda ao passar o cursor — isso é o pseudo-seletor <strong>:hover</strong>.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

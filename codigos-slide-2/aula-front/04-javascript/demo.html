@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo JavaScript — DOM e Eventos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 24px; }
+
+    h1 { color: #003366; margin-bottom: 24px; }
+
+    .secao {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .secao h2 {
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .codigo {
+      background: #f5f5f5;
+      border-left: 4px solid #0066cc;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #333;
+      white-space: pre;
+    }
+
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    button:hover { background: #0066cc; }
+    button.vermelho { background: #c0392b; }
+    button.vermelho:hover { background: #e74c3c; }
+
+    #saida-variaveis {
+      margin-top: 10px;
+      background: #1e1e1e;
+      color: #a8ff78;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    #titulo-demo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #003366;
+      margin: 10px 0;
+      transition: color 0.3s;
+    }
+
+    #lista-demo {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+    #lista-demo li {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+    }
+
+    #lista-filmes {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+    #lista-filmes li {
+      background: #eef6ff;
+      border: 1px solid #b3d4f5;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+    }
+
+    .campo {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-right: 8px;
+      width: 220px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Demo JavaScript — DOM e Eventos</h1>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 1 — Variáveis e Funções (basico.js)
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>1. Variáveis e Funções</h2>
+    <div class="codigo">const titulo = "Dom Casmurro";
+let preco = 39.90;
+
+function formatar(livro) { return livro + " - R$ " + preco; }
+const dobrar = (n) => n * 2;</div>
+
+    <button onclick="executarVariaveis()">Executar código</button>
+
+    <div id="saida-variaveis" style="display:none;"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 2 — Modificar Elementos (dom-modificar.js)
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>2. Modificar Elementos</h2>
+    <div class="codigo">titulo.textContent = "Novo Título";
+titulo.style.color  = "#c0392b";
+titulo.classList.add("destaque");</div>
+
+    <div id="titulo-demo">Título Original</div>
+
+    <br>
+    <button onclick="mudarTexto()">Mudar texto</button>
+    <button onclick="mudarCor()">Mudar cor</button>
+    <button class="vermelho" onclick="resetarTitulo()">Resetar</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 3 — Criar e Inserir Elementos (dom-criar.js)
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>3. Criar e Inserir Elementos</h2>
+    <div class="codigo">const item = document.createElement("li");
+item.textContent   = "Dom Casmurro";
+lista.appendChild(item);</div>
+
+    <button onclick="adicionarLivros()">Adicionar livros de exemplo</button>
+    <button class="vermelho" onclick="document.getElementById('lista-demo').innerHTML=''">Limpar lista</button>
+
+    <ul id="lista-demo"></ul>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 4 — Exercício 4: Adicionar Filme
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>4. Exercício 4 — Adicionar Filme à Lista</h2>
+    <div class="codigo">function adicionarFilme(nome) {
+  const lista = document.getElementById("lista-filmes");
+  const item  = document.createElement("li");
+  item.textContent = nome;
+  lista.appendChild(item);
+}</div>
+
+    <input id="campo-filme" class="campo" type="text" placeholder="Nome do filme">
+    <button onclick="adicionarFilmeDemo()">Adicionar</button>
+    <button class="vermelho" onclick="document.getElementById('lista-filmes').innerHTML=''">Limpar</button>
+
+    <ul id="lista-filmes"></ul>
+  </div>
+
+
+  <script>
+    // ── Seção 1: Variáveis e Funções ─────────────────────
+    function executarVariaveis() {
+      const titulo = "Dom Casmurro";
+      let preco = 39.90;
+
+      function formatar(livro) {
+        return livro + " - R$ " + preco;
+      }
+
+      const dobrar = (n) => n * 2;
+
+      const saida = document.getElementById("saida-variaveis");
+      saida.style.display = "block";
+      saida.innerHTML =
+        `formatar(titulo) → "${formatar(titulo)}"<br>` +
+        `dobrar(5)        → ${dobrar(5)}<br>` +
+        `dobrar(preco)    → ${dobrar(preco)}`;
+    }
+
+    // ── Seção 2: Modificar Elementos ─────────────────────
+    function mudarTexto() {
+      document.getElementById("titulo-demo").textContent = "Novo Título";
+    }
+
+    function mudarCor() {
+      document.getElementById("titulo-demo").style.color = "#c0392b";
+    }
+
+    function resetarTitulo() {
+      const el = document.getElementById("titulo-demo");
+      el.textContent = "Título Original";
+      el.style.color = "#003366";
+    }
+
+    // ── Seção 3: Criar e Inserir Elementos ────────────────
+    function adicionarLivros() {
+      const lista = document.getElementById("lista-demo");
+      lista.innerHTML = ""; // limpa antes de recriar
+
+      const livros = ["Dom Casmurro", "Grande Sertão: Veredas", "O Cortiço"];
+      livros.forEach((titulo) => {
+        const li = document.createElement("li");
+        li.textContent = titulo;
+        lista.appendChild(li);
+      });
+    }
+
+    // ── Seção 4: Exercício 4 ──────────────────────────────
+    function adicionarFilme(nome) {
+      const lista = document.getElementById("lista-filmes");
+      const item  = document.createElement("li");
+      item.textContent = nome;
+      lista.appendChild(item);
+    }
+
+    function adicionarFilmeDemo() {
+      const campo = document.getElementById("campo-filme");
+      const nome  = campo.value.trim();
+      if (!nome) return;
+      adicionarFilme(nome);
+      campo.value = "";
+      campo.focus();
+    }
+
+    // Permite pressionar Enter no campo
+    document.getElementById("campo-filme")
+      .addEventListener("keydown", (e) => {
+        if (e.key === "Enter") adicionarFilmeDemo();
+      });
+  </script>
+
+</body>
+</html>

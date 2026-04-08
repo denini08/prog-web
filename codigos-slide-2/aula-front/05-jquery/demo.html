@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo jQuery — Seleção, Eventos e Toggle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 24px; }
+
+    h1 { color: #003366; margin-bottom: 24px; }
+
+    .secao {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .secao h2 {
+      font-size: 16px;
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .codigo {
+      background: #f5f5f5;
+      border-left: 4px solid #0066cc;
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #333;
+      white-space: pre;
+    }
+
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    button:hover { background: #0066cc; }
+    button.info  { background: #0d6efd; }
+    button.info:hover { background: #3d8bfd; }
+
+    /* Lista de livros */
+    #lista-livros { list-style: none; padding: 0; margin-top: 12px; }
+    #lista-livros li {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Detalhes do filme */
+    .detalhes {
+      background: #eef6ff;
+      border: 1px solid #b3d4f5;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* Sinopse */
+    #sinopse {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* Tabela comparação */
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th { background: #003366; color: white; padding: 8px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #ddd; font-family: monospace; }
+    tr:nth-child(even) td { background: #f5f5f5; }
+
+    #saida-click {
+      margin-top: 10px;
+      padding: 10px;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 4px;
+      display: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Demo jQuery — Seleção, Eventos e Toggle</h1>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 1 — Seleção com $()
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>1. Seleção com <code>$()</code></h2>
+    <div class="codigo">const el    = $("#titulo");    // por #id
+const itens = $(".livro");    // por .classe
+const ps    = $("p");         // por elemento
+
+$("#titulo").text("Novo título"); // alterar texto</div>
+
+    <p id="titulo" style="font-size:20px; font-weight:bold; color:#003366; margin:10px 0;">
+      Título Original
+    </p>
+    <button id="btn-mudar-texto">Mudar texto com jQuery</button>
+    <button id="btn-resetar-texto">Resetar</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 2 — Eventos: click, hide, show
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>2. Eventos: <code>.click()</code>, <code>.hide()</code>, <code>.show()</code></h2>
+    <div class="codigo">$("#btn-buscar").click(function() { alert("Clicado!"); });
+$("#btn-ocultar").click(function() { $("#lista-livros").hide(); });
+$("#btn-mostrar").click(function() { $("#lista-livros").show(); });</div>
+
+    <button id="btn-buscar">Clicar (click)</button>
+    <button id="btn-ocultar">Ocultar lista (hide)</button>
+    <button id="btn-mostrar">Mostrar lista (show)</button>
+
+    <div id="saida-click">Botão "Buscar" foi clicado!</div>
+
+    <ul id="lista-livros">
+      <li>Dom Casmurro — Machado de Assis</li>
+      <li>Grande Sertão: Veredas — Guimarães Rosa</li>
+      <li>O Cortiço — Aluísio Azevedo</li>
+    </ul>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 3 — Toggle de classe .detalhes
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>3. <code>.toggle()</code> — Alterna visibilidade</h2>
+    <div class="codigo">$("#btn-toggle").click(function() {
+  $(".detalhes").toggle(); // oculta se visível, mostra se oculto
+});</div>
+
+    <button id="btn-toggle">Toggle detalhes</button>
+
+    <div class="detalhes">
+      <strong>Inception (2010)</strong><br>
+      Direção: Christopher Nolan<br>
+      Duração: 148 min
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 4 — Exercício 5: Toggle Sinopse
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>4. Exercício 5 — Toggle Sinopse</h2>
+    <div class="codigo">$("#btn-sinopse").click(function() {
+  $("#sinopse").toggle();
+});</div>
+
+    <button id="btn-sinopse" class="info">Ver Sinopse</button>
+
+    <p id="sinopse" style="display: none;">
+      Uma trama envolvente que explora os limites da realidade...
+    </p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEÇÃO 5 — Comparação JS puro vs jQuery
+  ════════════════════════════════════════════════ -->
+  <div class="secao">
+    <h2>5. Comparação — JS puro vs jQuery</h2>
+    <table>
+      <tr>
+        <th>JS puro</th>
+        <th>jQuery</th>
+      </tr>
+      <tr>
+        <td>document.getElementById("id")</td>
+        <td>$("#id")</td>
+      </tr>
+      <tr>
+        <td>document.querySelectorAll(".cls")</td>
+        <td>$(".cls")</td>
+      </tr>
+      <tr>
+        <td>el.addEventListener("click", fn)</td>
+        <td>$(el).click(fn)</td>
+      </tr>
+      <tr>
+        <td>el.style.display = "none"</td>
+        <td>$(el).hide()</td>
+      </tr>
+      <tr>
+        <td>el.style.display = ""</td>
+        <td>$(el).show()</td>
+      </tr>
+      <tr>
+        <td>el.classList.toggle("hidden")</td>
+        <td>$(el).toggle()</td>
+      </tr>
+      <tr>
+        <td>el.textContent = "..."</td>
+        <td>$(el).text("...")</td>
+      </tr>
+    </table>
+  </div>
+
+
+  <!-- jQuery via CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+
+      // Seção 1 — Seleção e alteração de texto
+      $("#btn-mudar-texto").click(function () {
+        $("#titulo").text("Título alterado pelo jQuery!");
+      });
+      $("#btn-resetar-texto").click(function () {
+        $("#titulo").text("Título Original");
+      });
+
+      // Seção 2 — click, hide, show
+      $("#btn-buscar").click(function () {
+        $("#saida-click").show();
+      });
+      $("#btn-ocultar").click(function () {
+        $("#lista-livros").hide();
+      });
+      $("#btn-mostrar").click(function () {
+        $("#lista-livros").show();
+      });
+
+      // Seção 3 — toggle de .detalhes
+      $("#btn-toggle").click(function () {
+        $(".detalhes").toggle();
+      });
+
+      // Seção 4 — Exercício 5
+      $("#btn-sinopse").click(function () {
+        $("#sinopse").toggle();
+      });
+
+    });
+  </script>
+
+</body>
+</html>

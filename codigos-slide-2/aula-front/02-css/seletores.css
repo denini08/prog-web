@@ -1,0 +1,27 @@
+/* ──────────────────────────────────────────────────────
+   seletores.css — Os três seletores básicos do CSS
+   ────────────────────────────────────────────────────── */
+
+/* Captura por elemento (qualquer <h1> da página) */
+h1 { color: #003366; }
+
+/* Captura por .classe (qualquer elemento com class="destaque") */
+.destaque {
+  background: yellow;
+  font-weight: bold;
+}
+
+/* Captura por #id — deve ser único na página */
+#btn-enviar {
+  background: #003366;
+  color: white;
+  border-radius: 4px;
+}
+
+/* Filho direto: todos os <a> que estão dentro de <nav> */
+nav a { color: white; }
+
+/* ──────────────────────────────────────────────────────
+   Especificidade (quem ganha quando há conflito):
+   #id  >  .classe  >  elemento
+   ────────────────────────────────────────────────────── */
